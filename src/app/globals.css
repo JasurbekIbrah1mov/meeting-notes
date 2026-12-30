@@ -1,0 +1,430 @@
+:root {
+  --green: #0f4d3a;
+  --green-dark: #0a3a2b;
+  --ground: #e6ece8;
+  --sheet: #ffffff;
+  --ink: #14211c;
+  --ink-soft: #4d5e56;
+  --line: #cfd9d3;
+  --marker: #ffe45c;
+  --marker-soft: #fff3b0;
+  --danger: #a5281b;
+  --radius: 10px;
+  --page: 1360px;
+  --topbar: 64px;
+  --gap: clamp(16px, 2vw, 28px);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--ground);
+  color: var(--ink);
+  font: 400 16px/1.55 var(--font-body), sans-serif;
+  accent-color: var(--green);
+}
+
+h1,
+h2,
+p,
+ul,
+dl,
+dd {
+  margin: 0;
+  padding: 0;
+}
+
+h1,
+h2 {
+  font-family: var(--font-heading), sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+h2 {
+  font-size: 20px;
+}
+
+::selection {
+  background: var(--marker);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 3px solid var(--green);
+  outline-offset: 2px;
+}
+
+/* Шапка */
+
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  align-content: center;
+  gap: 2px 20px;
+  min-height: var(--topbar);
+  padding: 12px max(var(--gap), calc((100% - var(--page)) / 2 + var(--gap)));
+  background: var(--green);
+  color: #fff;
+}
+
+.topbar h1 {
+  font-size: 22px;
+}
+
+.topbar p {
+  color: #cfe3d9;
+}
+
+/* Две области: текст и результат */
+
+.workspace {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--gap);
+  width: 100%;
+  max-width: var(--page);
+  margin: 0 auto;
+  padding: var(--gap);
+}
+
+.pane {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.transcript {
+  height: calc(100dvh - var(--topbar) - 2 * var(--gap));
+  min-height: 420px;
+  position: sticky;
+  top: var(--gap);
+  background: var(--sheet);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.result {
+  padding: 20px 8px 40px;
+}
+
+.pane-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.transcript .pane-head {
+  padding: 20px 24px 12px;
+}
+
+textarea,
+.marked-text {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  margin: 0;
+  padding: 4px 24px 24px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  line-height: 1.7;
+  overflow-y: auto;
+  scrollbar-color: var(--line) transparent;
+}
+
+textarea {
+  resize: none;
+  caret-color: var(--green);
+}
+
+textarea::placeholder {
+  color: var(--ink-soft);
+  opacity: 1;
+}
+
+textarea:focus-visible {
+  outline: none;
+}
+
+.transcript:has(textarea:focus-visible) {
+  border-color: var(--green);
+  box-shadow: 0 0 0 1px var(--green);
+}
+
+.transcript:has(textarea[aria-invalid="true"]) {
+  border-color: var(--danger);
+  box-shadow: 0 0 0 1px var(--danger);
+}
+
+textarea:read-only {
+  color: var(--ink-soft);
+}
+
+.marked-text {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.pane-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 24px;
+  border-top: 1px solid var(--line);
+}
+
+.hint {
+  color: var(--ink-soft);
+  font-size: 14px;
+}
+
+.problem {
+  color: var(--danger);
+  font-weight: 500;
+}
+
+/* Кнопки */
+
+.button {
+  flex-shrink: 0;
+  padding: 12px 22px;
+  border: 1px solid var(--green);
+  border-radius: 8px;
+  background: var(--green);
+  color: #fff;
+  font: 500 16px/1.2 var(--font-body), sans-serif;
+  cursor: pointer;
+}
+
+.button:hover {
+  background: var(--green-dark);
+}
+
+.button:disabled {
+  border-color: var(--ground);
+  background: var(--ground);
+  color: var(--ink-soft);
+  cursor: default;
+}
+
+.link {
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  color: var(--green);
+  font: 500 15px/1.4 var(--font-body), sans-serif;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--green) 35%, transparent);
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+.link:hover {
+  text-decoration-color: currentColor;
+}
+
+/* Маркер: фразы, из которых взяты задачи */
+
+mark {
+  padding: 0.12em 0;
+  border-radius: 2px;
+  background: linear-gradient(var(--marker-soft), var(--marker-soft)) no-repeat 0 0 / 100% 100%;
+  color: inherit;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  animation: mark 0.7s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+mark.active {
+  background-image: linear-gradient(var(--marker), var(--marker));
+}
+
+@keyframes mark {
+  from {
+    background-size: 0% 100%;
+  }
+}
+
+/* Результат */
+
+.summary {
+  max-width: 62ch;
+  margin-top: 10px;
+  font-size: 19px;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+.tasks {
+  margin-top: 40px;
+}
+
+.tasks ul {
+  margin-top: 6px;
+  list-style: none;
+}
+
+.tasks li {
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.tasks li:last-child {
+  border-bottom: 0;
+}
+
+.task-title {
+  max-width: 62ch;
+  font-size: 17px;
+}
+
+.tasks li.active .task-title strong,
+.due {
+  font-weight: 600;
+}
+
+.task-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 20px;
+  margin-top: 4px;
+}
+
+.due {
+  font-size: 15px;
+}
+
+.no-tasks {
+  margin-top: 10px;
+  font-size: 17px;
+}
+
+.intro dl {
+  max-width: 52ch;
+  margin-top: 20px;
+}
+
+.intro dt {
+  font-weight: 600;
+}
+
+.intro dd {
+  margin-bottom: 18px;
+  color: var(--ink-soft);
+}
+
+.failure {
+  display: grid;
+  justify-items: start;
+  gap: 10px;
+}
+
+.failure h2 {
+  color: var(--danger);
+}
+
+.failure .button {
+  margin-top: 10px;
+}
+
+/* Загрузка */
+
+.loading-text {
+  font-weight: 500;
+}
+
+.skeleton {
+  display: grid;
+  gap: 14px;
+  margin-top: 20px;
+}
+
+.skeleton span {
+  height: 16px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #d3ddd7 25%, #e0e8e3 50%, #d3ddd7 75%) 0 0 / 300% 100%;
+  animation: shimmer 1.6s linear infinite;
+}
+
+.skeleton span:nth-child(3n) {
+  width: 64%;
+}
+
+.skeleton .gap {
+  width: 30%;
+  margin-top: 26px;
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: 0 0;
+  }
+}
+
+/* Телефон: сначала текст, под ним результат */
+
+@media (max-width: 860px) {
+  .workspace {
+    grid-template-columns: minmax(0, 1fr);
+    flex: none;
+  }
+
+  .transcript {
+    position: static;
+    height: 64dvh;
+    min-height: 340px;
+  }
+
+  .transcript .pane-head {
+    padding: 16px 16px 8px;
+  }
+
+  textarea,
+  .marked-text {
+    padding: 4px 16px 16px;
+  }
+
+  .pane-foot {
+    flex-wrap: wrap;
+    padding: 12px 16px;
+  }
+
+  .pane-foot .button {
+    width: 100%;
+  }
+
+  .result {
+    padding: 8px 0 32px;
+  }
+
+  .link {
+    padding: 10px 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  mark,
+  .skeleton span {
+    animation: none;
+  }
+}
